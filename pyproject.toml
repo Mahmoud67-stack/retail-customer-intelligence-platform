@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-customer-intelligence-platform"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pandas==2.2.3",
+  "scikit-learn==1.6.1",
+  "SQLAlchemy==2.0.36",
+  "fastapi==0.115.6",
+  "uvicorn==0.34.0",
+  "ucimlrepo==0.0.7",
+  "pymongo==4.10.1",
+  "streamlit==1.41.1"
+]
+
+[project.scripts]
+retail-c360 = "retail_c360.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["retail_c360*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
